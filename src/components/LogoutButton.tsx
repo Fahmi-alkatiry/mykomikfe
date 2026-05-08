@@ -6,7 +6,7 @@ import { LogOut } from "lucide-react"
 
 export function LogoutButton() {
   return (
-    <Button variant="ghost" size="icon" onClick={() => signOut()} title="Logout">
+    <Button variant="ghost" size="icon" onClick={() => signOut({ callbackUrl: '/' })} title="Logout">
       <LogOut className="h-4 w-4" />
     </Button>
   )
