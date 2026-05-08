@@ -16,7 +16,7 @@ export function DeleteMangaButton({ mangaId, token }: { mangaId: string, token: 
 
     setIsDeleting(true)
     try {
-      const res = await fetch(`http://localhost:5000/admin/mangas/${mangaId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/mangas/${mangaId}`, {
         method: "DELETE",
         headers: {
           "Authorization": `Bearer ${token}`

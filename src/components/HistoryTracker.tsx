@@ -37,7 +37,7 @@ export function HistoryTracker({ mangaId, chapterId, chapterNumber }: Props) {
       localStorage.setItem("comic_history", JSON.stringify(historyArray))
 
       // Trigger hitungan view otomatis di latar belakang (F-05)
-      fetch(process.env.NEXT_PUBLIC_API_URL ? `${process.env.NEXT_PUBLIC_API_URL}/komik/addview` : "http://localhost:5000/komik/addview", {
+      fetch(process.env.NEXT_PUBLIC_API_URL ? `${process.env.NEXT_PUBLIC_API_URL}/komik/addview` : `${process.env.NEXT_PUBLIC_API_URL}/komik/addview`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ manga_id: mangaId, chapter_id: chapterId })
@@ -45,7 +45,7 @@ export function HistoryTracker({ mangaId, chapterId, chapterNumber }: Props) {
 
       // Jika user login, sinkronisasi ke Cloud History (F-03)
       if (session?.accessToken) {
-        fetch(`http://localhost:5000/users/history`, {
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/history`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

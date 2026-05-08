@@ -15,7 +15,7 @@ export function BookmarkButton({ mangaId }: { mangaId: string }) {
   useEffect(() => {
     // Cek status awal bookmark jika login
     if (session?.accessToken) {
-      fetch(`http://localhost:5000/users/bookmarks`, {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/bookmarks`, {
         headers: { "Authorization": `Bearer ${session.accessToken}` }
       })
       .then(res => res.json())
@@ -41,7 +41,7 @@ export function BookmarkButton({ mangaId }: { mangaId: string }) {
 
     setIsLoading(true)
     try {
-      const res = await fetch(`http://localhost:5000/users/bookmark`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/bookmark`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

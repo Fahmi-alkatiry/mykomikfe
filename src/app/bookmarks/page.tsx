@@ -16,7 +16,7 @@ export default async function BookmarksPage() {
 
   let bookmarks = []
   try {
-    const res = await fetch("http://localhost:5000/users/bookmarks", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/bookmarks`, {
       headers: { "Authorization": `Bearer ${session.accessToken}` },
       cache: "no-store"
     })

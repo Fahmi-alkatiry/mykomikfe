@@ -11,7 +11,7 @@ export default async function AdminChaptersPage({ params }: { params: Promise<{ 
 
   let chapters = []
   try {
-    const res = await fetch(`http://localhost:5000/komik/chapterlist?manga_id=${manga_id}&limit=9999`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/komik/chapterlist?manga_id=${manga_id}&limit=9999`, {
       cache: 'no-store'
     })
     const data = await res.json()

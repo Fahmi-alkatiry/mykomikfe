@@ -35,7 +35,7 @@ export default function BulkUploadPage({ params }: { params: Promise<{ manga_id:
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/admin/mangas/${manga_id}/chapters`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/mangas/${manga_id}/chapters`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

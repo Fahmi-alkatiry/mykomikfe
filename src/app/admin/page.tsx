@@ -14,7 +14,7 @@ export default async function AdminDashboard() {
   }
 
   try {
-    const res = await fetch("http://localhost:5000/admin/stats", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/stats`, {
       headers: { "Authorization": `Bearer ${session?.accessToken}` },
       cache: 'no-store'
     })

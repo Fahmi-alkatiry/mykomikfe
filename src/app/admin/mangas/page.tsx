@@ -10,7 +10,7 @@ export default async function AdminMangasPage() {
 
   let mangas = []
   try {
-    const res = await fetch("http://localhost:5000/admin/mangas", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/mangas`, {
       headers: { "Authorization": `Bearer ${session?.accessToken}` },
       cache: 'no-store'
     })
